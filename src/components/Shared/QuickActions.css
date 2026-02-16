@@ -1,0 +1,106 @@
+.quick-actions {
+    position: fixed;
+    bottom: var(--space-2xl);
+    right: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    z-index: var(--z-sticky);
+}
+
+.quick-action-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: var(--font-size-base);
+    min-width: 140px;
+}
+
+.quick-action-btn:hover {
+    transform: translateX(-8px) scale(1.05);
+    box-shadow: var(--shadow-xl);
+}
+
+.quick-action-btn:active {
+    transform: translateX(-8px) scale(0.98);
+}
+
+.stuck-btn {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+}
+
+.distracted-btn {
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark));
+}
+
+.simplify-btn {
+    background: linear-gradient(135deg, var(--color-accent), hsl(45, 90%, 55%));
+    color: var(--color-text-primary);
+}
+
+.btn-icon {
+    font-size: var(--font-size-xl);
+}
+
+.btn-label {
+    font-weight: 600;
+}
+
+/* Pulse animation for attention */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: var(--shadow-lg);
+    }
+
+    50% {
+        box-shadow: var(--shadow-xl), 0 0 20px currentColor;
+    }
+}
+
+.quick-action-btn:focus-visible {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .quick-actions {
+        bottom: var(--space-lg);
+        right: var(--space-lg);
+        gap: var(--space-sm);
+    }
+
+    .quick-action-btn {
+        min-width: 60px;
+        padding: var(--space-sm);
+        flex-direction: column;
+        gap: var(--space-xs);
+    }
+
+    .btn-label {
+        font-size: var(--font-size-xs);
+    }
+
+    .btn-icon {
+        font-size: var(--font-size-lg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quick-action-btn:hover {
+        transform: none;
+    }
+
+    .quick-action-btn:focus-visible {
+        animation: none;
+    }
+}
